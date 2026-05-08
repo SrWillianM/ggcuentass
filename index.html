@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Local de Reventa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a"></div>
+    <div class="bg-shape shape-b"></div>
+
+    <main class="app">
+      <header class="hero reveal">
+        <div>
+          <p class="kicker">Control local</p>
+          <h1>Panel de Reventa</h1>
+          <p class="subtitle">Registra compras y ventas variables, y revisa resultados semanales, mensuales y anuales.</p>
+        </div>
+        <div class="hero-badge">100% Local</div>
+      </header>
+
+      <nav class="module-nav reveal stagger-1" aria-label="Navegacion de modulos">
+        <button class="module-btn is-active" type="button" data-view="principal">Principal</button>
+        <button class="module-btn" type="button" data-view="compras">Compras</button>
+        <button class="module-btn" type="button" data-view="resumenes">Resumenes</button>
+      </nav>
+
+      <section class="grid-2 view-panel reveal stagger-2" data-view="principal">
+        <article class="card">
+          <h2>Agregar producto</h2>
+          <form id="productForm" class="form">
+            <input id="productId" name="productId" type="hidden" />
+            <label>
+              Nombre del producto
+              <input id="productName" name="productName" type="text" placeholder="Ej: ChatGPT Plus 1 mes" required />
+            </label>
+            <label>
+              Nota opcional
+              <input id="productNote" name="productNote" type="text" placeholder="Proveedor o detalle" />
+            </label>
+            <label>
+              Link del producto
+              <input id="productLink" name="productLink" type="url" placeholder="https://ejemplo.com/producto" />
+            </label>
+            <div class="form-actions">
+              <button id="productSubmitBtn" type="submit" class="btn">Guardar producto</button>
+              <button id="cancelProductEditBtn" type="button" class="btn ghost" hidden>Cancelar edicion</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <h2>Productos guardados</h2>
+              <p>Editar, borrar y revisar enlaces</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Nota</th>
+                  <th>Link</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Registrar movimiento</h2>
+          <form id="entryForm" class="form">
+            <label>
+              Fecha
+              <input id="entryDate" name="entryDate" type="date" required />
+            </label>
+            <label>
+              Producto
+              <select id="entryProduct" name="entryProduct" required></select>
+            </label>
+            <div class="row">
+              <label>
+                Precio compra
+                <input id="buyPrice" name="buyPrice" type="number" min="0" step="0.01" required />
+              </label>
+              <label>
+                Precio venta
+                <input id="sellPrice" name="sellPrice" type="number" min="0" step="0.01" required />
+              </label>
+            </div>
+            <label>
+              Cantidad
+              <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required />
+            </label>
+            <button type="submit" class="btn">Guardar movimiento</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="card view-panel reveal stagger-3" data-view="compras" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Lista de compras</h2>
+            <p>Movimientos registrados por fecha</p>
+          </div>
+          <button id="clearAllBtn" class="btn ghost" type="button">Limpiar todo</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Link</th>
+                <th>Compra</th>
+                <th>Venta</th>
+                <th>Cant</th>
+                <th>Ganancia</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="entryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view-panel reveal stagger-4" data-view="resumenes" hidden>
+        <section class="card">
+          <h2>Resumen rapido</h2>
+          <div id="kpiGrid" class="kpi-grid"></div>
+        </section>
+
+        <section class="card summary-block">
+          <div class="section-head">
+            <div>
+              <h2>Resumenes por periodos</h2>
+              <p>Semana actual, mes actual y anio actual</p>
+            </div>
+          </div>
+          <div id="periodCards" class="period-grid"></div>
+        </section>
+
+        <section class="grid-3">
+          <article class="card mini">
+            <h3>Semanas</h3>
+            <ul id="weeklyList" class="history-list"></ul>
+          </article>
+          <article class="card mini">
+            <h3>Meses</h3>
+            <ul id="monthlyList" class="history-list"></ul>
+          </article>
+          <article class="card mini">
+            <h3>Anios</h3>
+            <ul id="yearlyList" class="history-list"></ul>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <template id="emptyStateTpl">
+      <li class="empty">Sin datos aun</li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
